@@ -1,12 +1,26 @@
 cmake_minimum_required(VERSION 3.16)
 project(AniStitch LANGUAGES CXX)
 
-set (CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+find_package(Qt6 REQUIRED COMPONENTS
+    Core
+    Gui
+    Widgets
+    Concurrent
+)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
-qt_standard_project_setup(REQUIRES 6.8)
+find_package(OpenCV REQUIRED COMPONENTS
+    core
+    imgcodecs
+    imgproc
+    videoio
+    stitching
+)
+
+qt_standard_project_setup()
 
 qt_add_executable(AniStitch
     src/app/dualprogressdialog.cpp
@@ -60,8 +74,9 @@ qt_add_executable(AniStitch
     src/utils/theme.hpp
 )
 
-target_sources(AniStitch
-    PRIVATE
+qt_add_ui(AniStitch
+    INCLUDE_PREFIX "ui"
+    SOURCES
         src/app/ui/dualprogressdialog.ui
         src/gui/ui/cropdialog.ui
         src/gui/ui/logdialog.ui
@@ -70,26 +85,16 @@ target_sources(AniStitch
         src/gui/ui/stitchersettingsdialog.ui
 )
 
+target_include_directories(AniStitch PUBLIC ${CMAKE_SOURCE_DIR}/src)
+
 target_link_libraries(AniStitch
     PRIVATE
         Qt::Core
         Qt::Gui
         Qt::Widgets
+        Qt::Concurrent
+        ${OpenCV_LIBS}
 )
-
-# !!! cmakeconf.sh !!!
-find_package(Qt6 REQUIRED COMPONENTS Concurrent)
-
-find_package(OpenCV REQUIRED COMPONENTS core)
-find_package(OpenCV REQUIRED COMPONENTS imgcodecs)
-find_package(OpenCV REQUIRED COMPONENTS imgproc)
-find_package(OpenCV REQUIRED COMPONENTS videoio)
-find_package(OpenCV REQUIRED COMPONENTS stitching)
-
-target_include_directories(AniStitch PUBLIC ${CMAKE_SOURCE_DIR}/src)
-
-target_link_libraries(AniStitch PRIVATE Qt::Concurrent)
-target_link_libraries(AniStitch PRIVATE ${OpenCV_LIBS})
 
 if(MINGW)
     message(STATUS "Building for Windows (mingw)")
