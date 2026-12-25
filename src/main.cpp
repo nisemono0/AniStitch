@@ -3,6 +3,7 @@
 #include "base/settings.hpp"
 
 #include "utils/defs.hpp"
+#include "utils/theme.hpp"
 #include "utils/opencv.hpp"
 #include "utils/metatypes.hpp"
 
@@ -24,6 +25,7 @@ int main (int argc, char *argv[]) {
     app.setCursorFlashTime(Utils::App::CursorBlinkInterval);
 
     app.setStyle(Utils::App::Style);
+    app.setPalette(Theme::dark());
 
     // Arguments parser
     QCommandLineParser arg_parser;

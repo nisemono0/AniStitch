@@ -56,6 +56,8 @@ qt_add_executable(AniStitch
     src/utils/opencv.hpp
     src/utils/str.cpp
     src/utils/str.hpp
+    src/utils/theme.cpp
+    src/utils/theme.hpp
 )
 
 target_sources(AniStitch
